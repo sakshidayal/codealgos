@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div class="header-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="14" width="4" height="8" rx="1" fill="#6366f1"/>
+          <rect x="8" y="9" width="4" height="13" rx="1" fill="#6366f1"/>
+          <rect x="14" y="5" width="4" height="17" rx="1" fill="#818cf8"/>
+          <rect x="20" y="2" width="4" height="20" rx="1" fill="#a5b4fc"/>
+        </svg>
+        <span>DSA Visualizer</span>
+      </div>
+      <div class="header-right">
+        <span class="header-subtitle">Step-by-step algorithm walkthroughs</span>
+        <kbd class="kbd-hint">← → arrows to step</kbd>
+        <kbd class="kbd-hint">Space to play</kbd>
+      </div>
+    </header>
+
+    <div id="main-layout">
+      <aside id="sidebar">
+        <div class="sidebar-search">
+          <input type="text" id="algo-search" placeholder="Search algorithms…" autocomplete="off">
+        </div>
+        <nav id="algo-nav"></nav>
+      </aside>
+
+      <main id="content">
+        <!-- Welcome -->
+        <div id="welcome-screen">
+          <div class="welcome-inner">
+            <div class="welcome-logo">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="14" width="4" height="8" rx="1" fill="#6366f1"/>
+                <rect x="8" y="9" width="4" height="13" rx="1" fill="#6366f1"/>
+                <rect x="14" y="5" width="4" height="17" rx="1" fill="#818cf8"/>
+                <rect x="20" y="2" width="4" height="20" rx="1" fill="#a5b4fc"/>
+              </svg>
+            </div>
+            <h2>Pick an algorithm</h2>
+            <p>Visualize each step with real-world analogies and highlighted code in Python, JS or C++.</p>
+            <div class="welcome-tags">
+              <span class="tag">Sorting</span><span class="tag">Searching</span>
+              <span class="tag">Graphs</span><span class="tag">Trees</span>
+              <span class="tag">Heap</span><span class="tag">Stack / Queue</span>
+              <span class="tag">Linked List</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Algo view -->
+        <div id="algo-view" class="hidden">
+
+          <!-- Header row -->
+          <div id="algo-header">
+            <div class="algo-header-text">
+              <h2 id="algo-title"></h2>
+              <p id="algo-description"></p>
+            </div>
+            <div id="complexity-badges"></div>
+          </div>
+
+          <!-- Story card (real-world analogy) -->
+          <div id="story-card" class="hidden">
+            <div class="story-header">
+              <span class="story-label">💡 Real World</span>
+              <span id="story-title"></span>
+              <button id="btn-story-toggle" class="btn btn-ghost btn-xs">Hide</button>
+            </div>
+            <div id="story-body">
+              <div id="story-scene"></div>
+              <p id="story-text"></p>
+            </div>
+          </div>
+
+          <!-- Visualization -->
+          <div id="viz-container">
+            <div id="visualization"></div>
+          </div>
+
+          <!-- Step description -->
+          <div id="step-info-bar">
+            <span id="step-description">Select an algorithm to begin.</span>
+            <span id="step-counter"></span>
+          </div>
+
+          <!-- Controls -->
+          <div id="controls-bar">
+            <div class="controls-left">
+              <button id="btn-reset" class="btn btn-ghost" title="Reset (R)">↺ Reset</button>
+              <button id="btn-rand"  class="btn btn-ghost" title="Randomize">⚡ Random</button>
+              <div class="speed-group">
+                <span class="speed-label">Speed</span>
+                <button class="btn speed-btn" data-speed="slow"   title="Slow">🐢</button>
+                <button class="btn speed-btn active" data-speed="normal" title="Normal">1×</button>
+                <button class="btn speed-btn" data-speed="fast"   title="Fast">2×</button>
+                <button class="btn speed-btn" data-speed="turbo"  title="Turbo">⚡</button>
+              </div>
+              <div id="custom-input-area" class="hidden">
+                <input type="text" id="custom-input" placeholder="">
+                <button id="btn-apply" class="btn btn-ghost">Apply</button>
+              </div>
+            </div>
+            <div class="controls-center">
+              <button id="btn-prev" class="btn btn-nav" disabled>← Prev</button>
+              <button id="btn-play" class="btn btn-play">▶ Play</button>
+              <span id="step-badge">— / —</span>
+              <button id="btn-next" class="btn btn-nav">Next →</button>
+            </div>
+          </div>
+
+          <!-- Code panel -->
+          <div id="code-panel">
+            <div class="code-tabs">
+              <button class="code-tab active" data-lang="python">Python</button>
+              <button class="code-tab" data-lang="javascript">JavaScript</button>
+              <button class="code-tab" data-lang="cpp">C++</button>
+            </div>
+            <pre id="code-lines"></pre>
+          </div>
+
+        </div><!-- /algo-view -->
+      </main>
+    </div>
+  </div>
+
+  <script src="js/algos.js"></script>
+  <script src="js/snippets.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
